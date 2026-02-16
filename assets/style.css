@@ -1,0 +1,22 @@
+/* Thin overrides for the public grants site (CPA themed) */
+
+.ad-placeholder{
+  border: 1px dashed var(--cpa-neutral-200);
+  border-radius: var(--cpa-radius);
+  padding: 18px;
+  text-align: center;
+  color: var(--cpa-neutral-300);
+  background: #fff;
+}
+
+/* Make Bootstrap primary look like CPA brand */
+.btn-primary{
+  background: var(--cpa-brand-100) !important;
+  border-color: var(--cpa-brand-100) !important;
+  border-radius: .75rem !important;
+  font-weight: 500;
+}
+.btn-primary:hover{ filter: brightness(0.95); }
+.btn-outline-secondary{
+  border-radius: .75rem !important;
+}

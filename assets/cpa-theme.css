@@ -1,0 +1,193 @@
+/* CPA Theme (extracted + adapted from your CPA Admin Portal CSS)
+   Goal: make this public grants tool look/feel like your CPA UI, without the admin sidebar complexity.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap');
+
+:root{
+  /* Brand – greenish, friendly (from your portal) */
+  --cpa-brand-100: #2e7d32;
+  --cpa-brand-200: #1b5e20;
+  --cpa-brand-300: #66bb6a;
+  --cpa-brand-400: #a5d6a7;
+
+  --cpa-neutral-100: #f1f3f5;
+  --cpa-neutral-200: #dee2e6;
+  --cpa-neutral-300: #868e96;
+  --cpa-neutral-400: #343a40;
+
+  --cpa-bg: #f5f7f6;
+  --cpa-radius: 12px;
+  --cpa-shadow-soft: 0 8px 18px rgba(0, 0, 0, 0.08);
+  --cpa-transition: 0.2s ease-in-out;
+
+  /* Public-site layout */
+  --cpa-header-height: 60px;
+}
+
+html, body{ height: 100%; }
+
+body{
+  margin: 0;
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--cpa-bg);
+  color: var(--cpa-neutral-400);
+}
+
+/* Header (same feel as CPA portal header) */
+.cpa-header{
+  height: var(--cpa-header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  background: linear-gradient(90deg, var(--cpa-brand-100), var(--cpa-brand-200));
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+
+.cpa-header a{ color: rgba(255,255,255,0.92); text-decoration: none; }
+.cpa-header a:hover{ color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+.cpa-header-brand{
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+}
+
+.cpa-logo{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.cpa-logo img{ max-width: 70%; max-height: 70%; display:block; }
+
+.cpa-header-title{
+  display:flex;
+  flex-direction:column;
+  line-height: 1.05;
+  min-width: 0;
+}
+
+.cpa-header-title .kicker{
+  font-size: .78rem;
+  opacity: .9;
+  white-space: nowrap;
+}
+
+.cpa-header-title .title{
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cpa-header-right{
+  display:flex;
+  align-items:center;
+  gap: .75rem;
+}
+
+.cpa-pill-nav{
+  display:flex;
+  gap: .5rem;
+  align-items:center;
+}
+
+.cpa-pill-nav a{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.20);
+  font-size: .9rem;
+  text-decoration:none;
+}
+
+.cpa-pill-nav a:hover{
+  background: rgba(255,255,255,0.20);
+}
+
+.cpa-main{
+  padding: 1.25rem;
+}
+
+@media (min-width: 992px){
+  .cpa-main{ padding: 2rem; }
+}
+
+/* Cards + surfaces */
+.cpa-card{
+  background: #fff;
+  border-radius: calc(var(--cpa-radius) + 2px);
+  box-shadow: var(--cpa-shadow-soft);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.cpa-card .cpa-card-body{
+  padding: 1.25rem;
+}
+
+.cpa-muted{ color: var(--cpa-neutral-300); }
+
+/* Buttons (CPA green primary) */
+.cpa-btn{
+  border: none;
+  border-radius: .75rem;
+  padding: .6rem 1.1rem;
+  font-weight: 500;
+  transition: transform var(--cpa-transition), box-shadow var(--cpa-transition), filter var(--cpa-transition);
+}
+
+.cpa-btn-primary{
+  background: var(--cpa-brand-100);
+  color: #fff;
+}
+
+.cpa-btn-primary:hover{ filter: brightness(0.95); }
+
+.cpa-btn-secondary{
+  background: #fff;
+  color: var(--cpa-neutral-400);
+  border: 1px solid var(--cpa-neutral-200);
+}
+
+.cpa-btn-secondary:hover{ background: var(--cpa-neutral-100); }
+
+/* Form controls */
+.form-select, .form-control{
+  border-radius: .75rem !important;
+  border-color: var(--cpa-neutral-200) !important;
+}
+
+.form-select:focus, .form-control:focus{
+  border-color: var(--cpa-brand-300) !important;
+  box-shadow: 0 0 0 0.2rem rgba(102, 187, 106, 0.18) !important;
+}
+
+/* Alert */
+.cpa-alert{
+  border-radius: var(--cpa-radius);
+  border: 1px solid rgba(255, 193, 7, 0.35);
+}
+
+/* Footer */
+.cpa-footer{
+  color: var(--cpa-neutral-300);
+  font-size: .9rem;
+  padding: 1.25rem 0;
+}
+
+.cpa-footer a{ color: var(--cpa-neutral-300); text-decoration:none; }
+.cpa-footer a:hover{ color: var(--cpa-neutral-400); text-decoration: underline; text-underline-offset: 3px; }
